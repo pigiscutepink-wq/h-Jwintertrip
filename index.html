@@ -64,11 +64,11 @@ details{padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:5
 .mapc:hover i{background:color-mix(in srgb,var(--g1) 30%,transparent);transform:translateY(-2px)}.mapc:active i{transform:scale(.92)}
 .map-actions.sm{gap:8px;margin-top:6px}.map-actions.sm .mapc span{display:none}.map-actions.sm .mapc i{width:30px;height:30px}.map-actions.sm .mapc svg{width:15px;height:15px}
 td[data-ed]{cursor:text;-webkit-user-select:none;user-select:none}td[data-ed]:hover{background:color-mix(in srgb,var(--g1) 10%,transparent)}
-input.ei{width:104px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--g1);border-radius:6px;background:var(--paper);color:var(--ink)}.budget-note{color:var(--sub);font-size:12px;margin-top:6px}.budget-total{font-variant-numeric:tabular-nums}.person-chip{display:inline-flex;padding:3px 9px;border-radius:99px;background:var(--paper2);font-size:11px;margin-right:4px}</style></head><body>
+input.ei{width:104px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--g1);border-radius:6px;background:var(--paper);color:var(--ink)}.budget-note{color:var(--sub);font-size:12px;margin-top:6px}.budget-total{font-variant-numeric:tabular-nums}.person-chip{display:inline-flex;padding:3px 9px;border-radius:99px;background:var(--paper2);font-size:11px;margin-right:4px}.chip.sync{cursor:pointer;font-size:12px;white-space:normal;line-height:1.3;height:auto;min-height:34px;padding:6px 14px}.chip.sync.ok{border-color:#7DE2A8;color:#C9F7DD}.chip.sync.warn{border-color:#FFE2A0;color:#FFE2A0}.chip.sync.bad{background:#B3261E;border-color:#B3261E;color:#fff}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="pl" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></symbol></svg>
 <div id="intro"><svg class="im"><use href="#pl"/></svg><div class="iw" id="iw"></div><div class="is">London · Rovaniemi · Helsinki</div><button class="pill" id="skip">입장하기</button></div>
 <canvas id="snow"></canvas>
-<header class="top"><div class="ti"><div class="brand" data-go="dash"><svg><use href="#pl"/></svg>europe winter trip</div><nav class="nav" id="nav"></nav><span class="chip"><i></i><span id="dchip">D-</span>&nbsp;출발까지</span><div class="data-tools"><button class="s" data-act="backup">백업 내보내기</button><button class="s" data-act="restore">백업 불러오기</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></div></header>
+<header class="top"><div class="ti"><div class="brand" data-go="dash"><svg><use href="#pl"/></svg>europe winter trip</div><nav class="nav" id="nav"></nav><span class="chip"><i></i><span id="dchip">D-</span>&nbsp;출발까지</span><span class="chip sync" id="sync" role="button" tabindex="0">● 동기화 확인 중…</span><div class="data-tools"><button class="s" data-act="backup">백업 내보내기</button><button class="s" data-act="restore">백업 불러오기</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></div></header>
 <main id="main"></main><div id="toast"></div>
 <script src="firebase-config.js"></script>
 <script>
@@ -82,35 +82,7 @@ const mapCircles=(q,sm)=>`<div class="map-actions${sm?' sm':''}"><a class="mapc"
 const mapQuery=b=>b.location||(b.f&&b.f['주소'])||cityFor(b)||b.name;
 const uid=()=>Math.random().toString(36).slice(2,8);
 const I=(t,x)=>({t,x});
-const seed={days:[
-{d:'2026.12.23 수',c:'London',it:[I('09:25','인천 출발 (ICN T1)'),I('10:40','베이징 다싱 도착 · 경유'),I('18:35','런던 히드로 도착 (LHR T4)'),I('17:00~','런던 꿀꿀민박 체크인')]},
-{d:'2026.12.24 – 12.27',c:'London',it:[I('','런던 여행')]},
-{d:'2026.12.28',c:'London',it:[I('11:00','런던 숙소 체크아웃'),I('','친구 기숙사 숙박')]},
-{d:'2026.12.29',c:'Rovaniemi',it:[I('','런던 스탠스테드 공항 이동'),I('06:45','Ryanair FR1933 탑승 (STN)'),I('12:00','로바니에미 도착'),I('','Airbnb 체크인')]},
-{d:'2026.12.30',c:'Rovaniemi',it:[I('','로바니에미 여행')]},
-{d:'2026.12.31',c:'Rovaniemi',it:[I('','로바니에미 여행'),I('','야간열차로 헬싱키 이동')]},
-{d:'2027.01.01 – 01.02',c:'Helsinki',it:[I('','헬싱키 여행'),I('','헬싱키 숙소 숙박')]},
-{d:'2027.01.03',c:'Helsinki',it:[I('','헬싱키 숙소 체크아웃'),I('','헬싱키 공항 이동'),I('09:40','CZ8172 탑승 (HEL → 베이징)')]},
-{d:'2027.01.04 월',c:'Seoul',it:[I('09:40','인천 도착'),I('','여행 종료')]}],
-bk:[
-{id:'b1',cat:'flight',name:'중국남방항공 왕복',st:'done',amount:655810,people:1,payer:'나',kind:'개인',myShare:655810,friendShare:0,date:'2026.12.23 / 2027.01.03–04',f:{'결제수단':'토스페이카드','인원':'1명 · 일반석 · 무료 위탁수하물 1개'},segs:['<b>CZ0316</b> · 12.23 · ICN T1 09:25 → PKX 10:40 <i>(경유 4시간 35분)</i>','<b>CZ0673</b> · 12.23 · PKX 15:15 → LHR T4 18:35','<b>CZ8172</b> · 01.03 · HEL 09:40 → PKX 19:15','<b>CZ0315</b> · 01.04 · PKX 04:50 → ICN T1 09:40']},
-{id:'b2',cat:'flight',name:'Ryanair FR1933',st:'done',amount:304000,people:1,payer:'나',kind:'개인',myShare:304000,friendShare:0,date:'2026.12.29',f:{'인원':'탑승객 1명'},segs:['<b>FR1933</b> · 12.29 · STN 06:45 → RVN 12:00']},
-{id:'b8',cat:'flight',name:'야간열차 · 로바니에미 → 헬싱키',st:'done',amount:null,people:2,payer:'미입력',kind:'공동',myShare:null,friendShare:null,date:'2026.12.31 21:00 → 2027.01.01 09:15',f:{'예약 상태':'예약 완료','인원':'2명'},segs:['<b>야간열차</b> · 12.31 21:00 로바니에미 출발 → 01.01 09:15 헬싱키 도착']},
-{id:'b3',cat:'stay',location:'51.485944,-0.141556',name:'London — 런던 꿀꿀민박',st:'done',amount:612075,people:1,payer:'나',kind:'개인',myShare:612075,friendShare:0,site:'마이리얼트립',date:'12.23 17:00 ~ 12.28 11:00 (5박)',f:{'객실':'여성전용 4인 도미토리 · 1명','식사':'조식 및 석식 포함','주소':'Churchill Gardens Rd, Pimlico, London SW1, UK','취소규정':'11.24 09:00까지 306,038원 환불 · 12.09 09:00까지 122,415원 환불 · 이후 환불 불가'}},
-{id:'b4',cat:'stay',name:'Rovaniemi — Airbnb',st:'done',amount:963901,people:2,payer:'나',kind:'공동',myShare:481951,friendShare:481950,site:'Airbnb',date:'2026.12.29 ~ 12.31 (2박)',f:{'인원':'2명','1인 부담':'약 481,951원','체크인·주소·예약번호·취소규정':'추후 입력'}},
-{id:'b5',cat:'stay',name:'Helsinki — Scandic Grand Central Helsinki',location:'Scandic Grand Central Helsinki',st:'done',amount:353474,people:2,payer:'나',kind:'공동',myShare:176737,friendShare:176737,site:'야놀자',date:'2027.01.01 ~ 01.03 (2박)',f:{'인원':'2명','1인 부담':'176,737원','체크인·주소·예약번호·취소규정':'추후 입력'}},
-{id:'b6',cat:'act',name:'MAMMA MIA! (런던 공연)',st:'done',amount:460000,people:2,payer:'친구',kind:'친구 결제',myShare:230000,friendShare:230000,date:'2026.12.27 18:30',f:{'인원':'2인 티켓','내 부담':'230,000원'}},
-{id:'b7',cat:'act',name:'Harry Potter Studio',st:'done',amount:null,people:2,payer:'친구',kind:'친구 결제',myShare:null,friendShare:null,date:'2026.12.28 10:00 입장',site:'마이리얼트립',f:{'인원':'2인 티켓','내 부담':'금액 확인 후 입력'}}],
-ex:[
-{id:'e1',date:'',item:'중국남방항공 왕복',amount:655810,payer:'me',type:'personal',city:'항공'},
-{id:'e2',date:'',item:'런던 숙소 (꿀꿀민박)',amount:612075,payer:'me',type:'personal',city:'London'},
-{id:'e3',date:'',item:'런던 → 로바니에미 (Ryanair)',amount:304000,payer:'me',type:'personal',city:'항공'},
-{id:'e4',date:'',item:'로바니에미 숙소 (Airbnb)',amount:963901,payer:'me',type:'shared',city:'Rovaniemi',st:'정산 예정'},
-{id:'e5',date:'',item:'헬싱키 숙소 (Scandic Grand Central)',amount:353474,payer:'me',type:'shared',city:'Helsinki',st:'정산 예정'},
-{id:'e6',date:'2026.12.27',item:'MAMMA MIA!',amount:460000,mine:230000,payer:'friend',type:'friend',city:'London',settled:1,st:'정산 완료',pt:'중간 정산 포함'},
-{id:'e7',date:'',item:'Harry Potter Studio',amount:null,mine:null,payer:'friend',type:'friend',city:'London',st:'정산 예정'}],
-se:[{id:'s1',date:'',label:'중간 정산금 (맘마미아 + 파리 숙소 상계)',amount:330000,dir:'in',linked:1,st:'취소 후 재정산 필요'}],
-ck:[['여권·비자',[['여권 유효기간 확인',0],['UK ETA 신청 확인',0]]],['항공·숙소',[['예약 바우처 저장',0],['핀란드 야간열차 예매',1]]],['의류',[['롱패딩',0],['히트텍·니트',0]]],['방한용품',[['핫팩',1],['장갑·목도리·비니',0]]],['화장품·세면',[['보습제·립밤',0]]],['전자기기',[['멀티 어댑터',1],['보조배터리',0]]],['여행 필수품',[['유로·파운드 결제 카드',0],['eSIM',0]]],['기타',[['여행자 보험',0]]]].map(([c,a])=>({c,it:a.map(([t,s])=>({id:uid(),t,s,done:0}))}))};
+const seed={"days":[{"d":"2026.12.23 수","c":"London","it":[{"t":"09:25","x":"인천 출발 (ICN T1)"},{"t":"10:40","x":"베이징 다싱 도착 · 경유"},{"t":"15:15","x":"베이징 다싱 출발 (CZ0673 → 런던)"},{"t":"18:35","x":"런던 히드로 도착 (LHR T4)"},{"t":"17:00~","x":"런던 꿀꿀민박 체크인"}]},{"d":"2026.12.24 – 12.26","c":"London","it":[{"t":"","x":"런던 여행"}]},{"d":"2026.12.27","c":"London","it":[{"t":"18:30","x":"MAMMA MIA! 관람"}]},{"d":"2026.12.28","c":"London","it":[{"t":"10:00","x":"해리포터 스튜디오 입장 (마이리얼트립) · 숙소 11:00 체크아웃과 시간 겹침, 조기 체크아웃/짐 보관 조정 필요"},{"t":"11:00","x":"런던 숙소 체크아웃"},{"t":"","x":"친구 기숙사 숙박"}]},{"d":"2026.12.29","c":"Rovaniemi","it":[{"t":"","x":"런던 스탠스테드 공항 이동"},{"t":"06:45","x":"Ryanair FR1933 탑승 (STN)"},{"t":"12:00","x":"로바니에미 도착"},{"t":"","x":"Airbnb 체크인"}]},{"d":"2026.12.30","c":"Rovaniemi","it":[{"t":"","x":"로바니에미 여행"}]},{"d":"2026.12.31","c":"Rovaniemi","it":[{"t":"","x":"로바니에미 여행"},{"t":"21:00","x":"로바니에미 → 헬싱키 야간열차 출발 (예약 완료)"}]},{"d":"2027.01.01 – 01.02","c":"Helsinki","it":[{"t":"09:15","x":"헬싱키 도착 (야간열차)"},{"t":"","x":"헬싱키 여행"},{"t":"","x":"헬싱키 숙소 숙박"}]},{"d":"2027.01.03","c":"Helsinki","it":[{"t":"","x":"헬싱키 숙소 체크아웃"},{"t":"","x":"헬싱키 공항 이동"},{"t":"19:35","x":"헬싱키 출발 (CZ8172 → 베이징)"}]},{"d":"2027.01.04 월","c":"Seoul","it":[{"t":"09:40","x":"베이징 다싱 도착 · 경유 (9시간 35분 대기)"},{"t":"19:15","x":"베이징 다싱 출발 (CZ0315 → 인천)"},{"t":"22:10","x":"인천 도착 (ICN T1)"},{"t":"","x":"여행 종료"}]}],"bk":[{"id":"b1","cat":"flight","name":"중국남방항공 왕복","st":"done","amount":655810,"people":1,"payer":"나","kind":"개인","myShare":655810,"friendShare":0,"date":"2026.12.23 / 2027.01.03–04","f":{"결제수단":"토스페이카드","인원":"1명 · 일반석 · 무료 위탁수하물 1개"},"segs":["<b>CZ0316<\/b> · 12.23 · ICN T1 09:25 → PKX 10:40 <i>(경유 4시간 35분)<\/i>","<b>CZ0673<\/b> · 12.23 · PKX 15:15 → LHR T4 18:35","<b>CZ8172<\/b> · 01.03 · HEL 19:35 → 01.04 PKX 09:40 <i>(경유 9시간 35분)<\/i>","<b>CZ0315<\/b> · 01.04 · PKX 19:15 → ICN T1 22:10"]},{"id":"b2","cat":"flight","name":"Ryanair FR1933","st":"done","amount":608000,"people":2,"payer":"나","kind":"개인","myShare":304000,"friendShare":0,"date":"2026.12.29","f":{"인원":"탑승객 1명"},"segs":["<b>FR1933<\/b> · 12.29 · STN 06:45 → RVN 12:00"]},{"id":"b8","cat":"flight","name":"야간열차 · 로바니에미 → 헬싱키","st":"done","amount":1087138,"people":2,"payer":"친구","kind":"공동","myShare":543569,"friendShare":543569,"date":"2026.12.31 21:00 → 2027.01.01 09:15","f":{"예약 상태":"예약 완료","인원":"2명"},"segs":["<b>야간열차<\/b> · 12.31 21:00 로바니에미 출발 → 01.01 09:15 헬싱키 도착"],"location":"","no":""},{"id":"b3","cat":"stay","location":"51°32'05.0\"N 0°07'49.9\"W","name":"London — 런던 청춘민박","st":"done","amount":339374,"people":1,"payer":"나","kind":"개인","myShare":339374,"friendShare":0,"site":"마이리얼트립","date":"12.24 17:00 ~ 12.28 11:00 (4박)","f":{"객실":"여성전용 4인 도미토리 · 1명","식사":"조식 및 석식 포함","주소":"Churchill Gardens Rd, Pimlico, London SW1, UK","취소규정":"11.24 09:00까지 306,038원 환불 · 12.09 09:00까지 122,415원 환불 · 이후 환불 불가"},"no":""},{"id":"b4","cat":"stay","name":"Rovaniemi — Airbnb","st":"done","amount":963901,"people":2,"payer":"나","kind":"공동","myShare":481951,"friendShare":481950,"site":"Airbnb","date":"2026.12.29 ~ 12.31 (2박)","f":{"인원":"2명","1인 부담":"약 481,951원","체크인·주소·예약번호·취소규정":"추후 입력"}},{"id":"b5","cat":"stay","name":"Helsinki — Scandic Grand Central Helsinki","location":"Scandic Grand Central Helsinki","st":"done","amount":353474,"people":2,"payer":"나","kind":"공동","myShare":176737,"friendShare":176737,"site":"야놀자","date":"2027.01.01 ~ 01.03 (2박)","f":{"인원":"2명","1인 부담":"176,737원","체크인·주소·예약번호·취소규정":"추후 입력"}},{"id":"b6","cat":"act","name":"MAMMA MIA! (런던 공연)","st":"done","amount":460000,"people":2,"payer":"친구","kind":"친구 결제","myShare":230000,"friendShare":230000,"date":"2026.12.27 18:30","f":{"인원":"2인 티켓","내 부담":"230,000원"}},{"id":"b7","cat":"act","name":"Harry Potter Studio","st":"done","amount":420185,"people":2,"payer":"친구","kind":"친구 결제","myShare":210092,"friendShare":210093,"date":"2026.12.28 10:00 입장","site":"마이리얼트립","f":{"인원":"2인 티켓","내 부담":"금액 확인 후 입력"}},{"id":"kth2sq","cat":"flight","name":"Ryanair FR1933","st":"done","date":"2026.12.29","amount":304000,"people":1,"payer":"지원","kind":"개인","myShare":null,"friendShare":304000,"location":"","f":{}},{"id":"c7ajq3","cat":"act","name":"로바니에미: 라누아 동물원 티켓, 워킹 투어, 점심 식사","st":"done","date":"2026.12.31 09:30","no":"","amount":368328,"people":2,"payer":"나","kind":"공동","myShare":null,"friendShare":null,"location":"","f":{}},{"id":"ntx4qc","cat":"act","name":"로바니에미: 순록, 허스키,산타클로스마을","st":"done","date":"2026.12.30 08:45","no":"","amount":524678,"people":2,"payer":"나","kind":"공동","myShare":null,"friendShare":null,"location":"","f":{}},{"id":"a6ovhm","cat":"act","name":"[핀란드/로바니에미] 오로라 사냥 투어 〉 + 전문 사진 촬영, 100% 환불 보장","st":"done","date":" 2026.12.29 18:30","no":"","amount":332110,"people":2,"payer":"나","kind":"공동","myShare":null,"friendShare":null,"location":"","f":{}}],"ex":[{"id":"e1","date":"","item":"중국남방항공 왕복","amount":655810,"payer":"me","type":"personal","city":"항공"},{"id":"e2","date":"","item":"런던 숙소 (꿀꿀민박)","amount":612075,"payer":"me","type":"personal","city":"London"},{"id":"e3","date":"","item":"런던 → 로바니에미 (Ryanair)","amount":304000,"payer":"me","type":"personal","city":"항공"},{"id":"e4","date":"","item":"로바니에미 숙소 (Airbnb)","amount":963901,"payer":"me","type":"shared","city":"Rovaniemi","st":"정산 예정"},{"id":"e5","date":"","item":"헬싱키 숙소 (Scandic Grand Central)","amount":353474,"payer":"me","type":"shared","city":"Helsinki","st":"정산 예정"},{"id":"e6","date":"2026.12.27","item":"MAMMA MIA!","amount":460000,"mine":230000,"payer":"friend","type":"friend","city":"London","settled":1,"st":"정산 완료","pt":"중간 정산 포함"},{"id":"e7","date":"","item":"Harry Potter Studio","amount":null,"mine":null,"payer":"friend","type":"friend","city":"London","st":"정산 예정"}],"se":[{"id":"s1","date":"","label":"중간 정산금 (맘마미아 + 파리 숙소 상계)","amount":330000,"dir":"in","linked":1,"st":"취소 후 재정산 필요"}],"ck":[{"c":"여권·비자","it":[{"id":"x9i9uz","t":"여권 유효기간 확인","s":0,"done":1},{"id":"jsluas","t":"UK ETA 신청 확인","s":0,"done":0}]},{"c":"항공·숙소","it":[{"id":"iwc1ex","t":"예약 바우처 저장","s":0,"done":0},{"id":"num33l","t":"핀란드 야간열차 예매","s":1,"done":0}]},{"c":"의류","it":[{"id":"xscuyz","t":"롱패딩","s":0,"done":0},{"id":"y7km0k","t":"히트텍·니트","s":0,"done":0}]},{"c":"방한용품","it":[{"id":"y5n5k6","t":"핫팩","s":1,"done":0},{"id":"166y26","t":"장갑·목도리·비니","s":0,"done":0}]},{"c":"화장품·세면","it":[{"id":"8o2xc4","t":"보습제·립밤","s":0,"done":0}]},{"c":"전자기기","it":[{"id":"thcpcq","t":"멀티 어댑터","s":1,"done":0},{"id":"wjsqg8","t":"보조배터리","s":0,"done":0}]},{"c":"여행 필수품","it":[{"id":"aqvh9t","t":"유로·파운드 결제 카드","s":0,"done":0},{"id":"e8ebwm","t":"eSIM","s":0,"done":0}]},{"c":"기타","it":[{"id":"wzdmnw","t":"여행자 보험","s":0,"done":0}]}],"v":9};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S){S=JSON.parse(JSON.stringify(seed));try{const o=JSON.parse(localStorage.getItem('ewt-v1'));if(o&&o.ex){const tm={};seed.days.forEach(d=>d.it.forEach(i=>tm[i.x]=i.t));['ex','se','ck'].forEach(k=>o[k]&&(S[k]=o[k]));if(o.bk){S.bk=o.bk;S.bk.forEach(b=>{if(b.name.includes('야간열차'))Object.assign(b,seed.bk.find(x=>x.id=='b8'))})}if(o.days)S.days=o.days.map(d=>({...d,it:d.it.map(x=>typeof x=='string'?I(tm[x]||'',x):x)}))}}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};window.__push&&window.__push()};
@@ -317,31 +289,47 @@ const ps=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:1+Math.r
 (function d(t){x.clearRect(0,0,w,h);ps.forEach(p=>{p.y+=p.v;if(p.y>1.02)p.y=-.02;x.globalAlpha=.55;x.fillStyle='#fff';x.beginPath();x.arc(p.x*w+Math.sin(t/2000+p.p)*8,p.y*h,p.r,0,6.28);x.fill()});requestAnimationFrame(d)})(0)})();
 save();render();
 </script><script>
-/* Firestore 실시간 동기화 — firebase-config.js 가 채워져 있을 때만 동작 */
+/* Firestore 실시간 동기화 — 헤더의 ● 칩에 연결 상태를 그대로 보여줍니다 */
 (function(){
+const el=document.getElementById('sync');
+const st=(t,c)=>{if(el){el.textContent='● '+t;el.className='chip sync '+(c||'')}};
+if(el)el.onclick=()=>{const cur=localStorage.getItem('ewt-code')||'';const v=prompt('현재 상태: '+el.textContent.replace('● ','')+'\n\n공유 코드를 바꾸거나 처음 입력하려면 새 코드를 넣으세요 (영문·숫자·-_ 12자 이상).\n지금 코드: '+(cur?cur.slice(0,3)+'… ('+cur.length+'자)':'없음'),'');if(v&&v.trim()){localStorage.setItem('ewt-code',v.trim());location.reload()}};
 const C=window.FIREBASE_CONFIG;
-if(!C||!C.projectId||/YOUR_/.test(C.apiKey||''))return;
+if(!C||!C.projectId||/YOUR_/.test(C.apiKey||'')){st('동기화 꺼짐 · firebase-config.js를 못 찾았어요','bad');return}
 const q=new URLSearchParams(location.search).get('c');
 if(q){localStorage.setItem('ewt-code',q);history.replaceState(null,'',location.pathname)}
 let code=localStorage.getItem('ewt-code');
-if(!code){code=(prompt('둘이 정한 공유 코드를 입력하세요 (영문·숫자·-_ 12자 이상)')||'').trim();if(!code)return;localStorage.setItem('ewt-code',code)}
-if(!/^[A-Za-z0-9_-]{12,}$/.test(code)){localStorage.removeItem('ewt-code');toast('공유 코드는 영문·숫자·-_ 12자 이상이어야 해요');return}
+if(!code){code=(prompt('둘이 정한 공유 코드를 입력하세요 (영문·숫자·-_ 12자 이상)')||'').trim();if(!code){st('동기화 꺼짐 · 공유 코드 없음 (눌러서 입력)','bad');return}localStorage.setItem('ewt-code',code)}
+if(!/^[A-Za-z0-9_-]{12,}$/.test(code)){localStorage.removeItem('ewt-code');st('동기화 꺼짐 · 공유 코드 형식 오류 (눌러서 다시 입력)','bad');toast('공유 코드는 영문·숫자·-_ 12자 이상이어야 해요');return}
+st('연결 중…','warn');
 const load=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e)});
 const B='https://www.gstatic.com/firebasejs/10.12.2/';
 load(B+'firebase-app-compat.js').then(()=>load(B+'firebase-firestore-compat.js')).then(()=>{
   firebase.initializeApp(C);
-  const ref=firebase.firestore().collection('trips').doc(code),me=uid();let t=null,first=true;
-  window.__push=()=>{clearTimeout(t);t=setTimeout(()=>{S._rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    ref.set({json:JSON.stringify(S),rev:S._rev,by:me}).catch(()=>toast('동기화 실패 · 이 기기에는 저장됨'))},700)};
-  ref.onSnapshot(sn=>{
+  const ref=firebase.firestore().collection('trips').doc(code),me=uid();
+  let t=null,ready=false,pending=false,failed=false,first=true;
+  const doPush=()=>{S._rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    st('저장 중…','warn');
+    ref.set({json:JSON.stringify(S),rev:S._rev,by:me}).then(()=>{failed=false;st('동기화 연결됨','ok')}).catch(e=>{failed=true;const c=e.code||'error';st('저장 실패 · '+c+' (눌러서 확인)','bad');toast(c==='permission-denied'?'클라우드가 저장을 거부했어요 — Firestore 규칙이 게시됐는지 확인하세요':'클라우드 저장 실패 ('+c+') · 이 기기에는 저장됨')})};
+  /* 서버 응답을 받기 전에는 올리지 않는다 — 빈 화면이 클라우드 데이터를 덮어쓰는 사고 방지 */
+  window.__push=()=>{if(!ready){pending=true;return}clearTimeout(t);t=setTimeout(doPush,700)};
+  const watchdog=setTimeout(()=>{if(!ready&&!failed)st('응답 없음 · Firestore 설정/규칙/인터넷을 확인하세요 (눌러서 확인)','bad')},12000);
+  ref.onSnapshot({includeMetadataChanges:true},sn=>{
     if(sn.metadata.hasPendingWrites)return;
-    if(!sn.exists){window.__push();first=false;return}
-    const d=sn.data();if(d.by===me)return;
-    if(d.rev>(S._rev||0)){try{S=JSON.parse(d.json);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();toast(first?'동기화 연결됨':'상대방 수정 내용을 반영했어요')}catch(e){}}
-    else if(d.rev<(S._rev||0))window.__push();
-    first=false;
-  },e=>{if(e.code==='permission-denied')localStorage.removeItem('ewt-code');toast('동기화 연결 실패 — 설정/규칙/코드를 확인하세요')});
-}).catch(()=>toast('Firebase를 불러오지 못했어요 (오프라인?)'));
+    if(sn.metadata.fromCache){if(!ready)st('연결 중… (오프라인이면 이 기기에만 저장)','warn');return}
+    clearTimeout(watchdog);
+    if(!sn.exists){
+      if(!ready&&!confirm('이 공유 코드로는 아직 저장된 여행 데이터가 없어요.\n\n처음 만드는 코드가 맞으면 [확인] — 지금 화면의 데이터로 새 공간을 만들어요.\n코드를 잘못 입력했다면 [취소].')){localStorage.removeItem('ewt-code');st('동기화 꺼짐 · 코드를 다시 입력하세요 (눌러서 입력)','bad');return}
+      ready=true;pending=false;first=false;doPush();return}
+    const d=sn.data();
+    if(d.by===me&&ready){failed=false;st('동기화 연결됨','ok');return}
+    if(d.rev>(S._rev||0)){try{S=JSON.parse(d.json);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();toast(first?'동기화 연결됨':'상대방 수정 내용을 반영했어요')}catch(e){}ready=true;pending=false}
+    else if(d.rev<(S._rev||0)){ready=true;pending=false;first=false;doPush();return}
+    else{ready=true;pending=false}
+    first=false;failed=false;st('동기화 연결됨','ok');
+  },e=>{clearTimeout(watchdog);failed=true;const c=e.code||'error';st('연결 실패 · '+c+' (눌러서 확인)','bad');toast(c==='permission-denied'?'클라우드가 접근을 거부했어요 — Firestore 규칙 게시 여부를 확인하세요':'동기화 연결 실패 ('+c+')')});
+}).catch(()=>st('동기화 꺼짐 · Firebase를 불러오지 못했어요 (오프라인?)','bad'));
 })();
 </script>
+
 </body></html>
