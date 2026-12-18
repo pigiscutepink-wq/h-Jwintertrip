@@ -64,7 +64,44 @@ details{padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:5
 .mapc:hover i{background:color-mix(in srgb,var(--g1) 30%,transparent);transform:translateY(-2px)}.mapc:active i{transform:scale(.92)}
 .map-actions.sm{gap:8px;margin-top:6px}.map-actions.sm .mapc span{display:none}.map-actions.sm .mapc i{width:30px;height:30px}.map-actions.sm .mapc svg{width:15px;height:15px}
 td[data-ed]{cursor:text;-webkit-user-select:none;user-select:none}td[data-ed]:hover{background:color-mix(in srgb,var(--g1) 10%,transparent)}
-input.ei{width:104px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--g1);border-radius:6px;background:var(--paper);color:var(--ink)}.budget-note{color:var(--sub);font-size:12px;margin-top:6px}.budget-total{font-variant-numeric:tabular-nums}.person-chip{display:inline-flex;padding:3px 9px;border-radius:99px;background:var(--paper2);font-size:11px;margin-right:4px}.chip.sync{cursor:pointer;font-size:12px;white-space:normal;line-height:1.3;height:auto;min-height:34px;padding:6px 14px}.chip.sync.ok{border-color:#7DE2A8;color:#C9F7DD}.chip.sync.warn{border-color:#FFE2A0;color:#FFE2A0}.chip.sync.bad{background:#B3261E;border-color:#B3261E;color:#fff}</style></head><body>
+input.ei{width:104px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--g1);border-radius:6px;background:var(--paper);color:var(--ink)}.budget-note{color:var(--sub);font-size:12px;margin-top:6px}.budget-total{font-variant-numeric:tabular-nums}.person-chip{display:inline-flex;padding:3px 9px;border-radius:99px;background:var(--paper2);font-size:11px;margin-right:4px}.chip.sync{cursor:pointer;font-size:12px;white-space:normal;line-height:1.3;height:auto;min-height:34px;padding:6px 14px}.chip.sync.ok{border-color:#7DE2A8;color:#C9F7DD}.chip.sync.warn{border-color:#FFE2A0;color:#FFE2A0}.chip.sync.bad{background:#B3261E;border-color:#B3261E;color:#fff}
+.pv{display:flex;gap:8px;margin:26px 0 4px;flex-wrap:wrap}
+.pv button{min-height:38px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:none;color:var(--on);font-size:14px;transition:background .2s,color .2s}
+.pv button.on{background:#fff;color:#12304D;border-color:#fff;font-weight:500}
+.cal-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:16px 0 12px}
+.cal-head b{font:600 22px 'Urbanist'}
+.cal-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--on2)}
+.cal-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--cc)}
+.cc{--cc:#8A9AAE}.cc.London{--cc:#2F6FCB}.cc.Rovaniemi{--cc:#1F9E78}.cc.Helsinki{--cc:#7A5FC9}.cc.Seoul{--cc:#E0832F}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{font:600 12px 'Urbanist';letter-spacing:.1em;text-align:center;color:var(--on2);padding:4px 0}.cal .wd:first-child{color:#FFC9B5}
+.cell{position:relative;display:flex;flex-direction:column;gap:3px;min-height:122px;padding:8px 8px 6px;border:0;border-top:4px solid var(--cc);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 18px 36px -28px rgba(0,30,70,.6);transition:transform .25s var(--ease),box-shadow .25s}
+.cell:hover{transform:translateY(-3px)}.cell.sel{box-shadow:0 0 0 2px var(--coral),0 18px 36px -28px rgba(0,30,70,.6)}
+.cell.out{background:transparent;box-shadow:none;border-color:transparent;cursor:default;pointer-events:none}
+.cell .dn{display:flex;justify-content:space-between;align-items:baseline;font:700 15px 'Urbanist'}.cell .dn small{font:500 10px 'Urbanist';letter-spacing:.06em;color:var(--sub)}
+.cell.sun .dn b{color:var(--coral)}.cell.today .dn small{color:var(--coral);font-weight:700}
+.ci{font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ci time{font-size:10.5px;margin-right:4px}.more{font-size:10.5px;color:var(--sub)}
+.dots{display:none;gap:3px;flex-wrap:wrap;margin-top:auto}.dots i{width:6px;height:6px;border-radius:50%;background:var(--cc)}
+.calbox{padding:16px 18px;margin-top:14px}
+@media(max-width:720px){.cal{gap:4px}.cell{min-height:66px;padding:6px 4px 4px;border-radius:9px}.ci,.more,.cell .dn small{display:none}.dots{display:flex}.cell .dn b{font-size:14px}}
+
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-top:12px}
+.mc{flex:none;min-height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:none;color:var(--on);font-size:13px;transition:background .2s,color .2s}
+.mc.on{background:#fff;color:#12304D;border-color:#fff;font-weight:500}
+.mapbox{position:relative;z-index:0;isolation:isolate;height:460px;border-radius:14px;overflow:hidden;background:#cfe3f5;box-shadow:0 24px 50px -32px rgba(0,30,70,.6)}
+.mapnote{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#12304D;font-size:14px}
+.mpin{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cc);color:#fff;font:700 13px 'Urbanist';border:2px solid #fff;box-shadow:0 4px 10px rgba(0,30,70,.45)}
+.mpin.ap{background:#fff;color:var(--cc);border:2px dashed var(--cc)}
+.mcity{display:inline-block;padding:3px 10px;border-radius:99px;background:#fff;color:#12304D;font:700 12px 'Urbanist';white-space:nowrap;border-left:6px solid var(--cc);box-shadow:0 3px 8px rgba(0,30,70,.35);transform:translate(-50%,-165%)}
+.mapbox .leaflet-popup-content{font:13px/1.5 'Noto Sans KR',sans-serif;margin:10px 12px;color:#12304D}
+.mapleg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px}.mapleg b{font-weight:700}
+.ml{list-style:none;margin:10px 0 0;padding:0}
+.mi{display:grid;grid-template-columns:30px 56px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}.mi[data-act]{cursor:pointer}.mi time{font-size:13px}.mt{font-size:14px}
+.mn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cc);color:#fff;font:700 12px 'Urbanist'}.mn.ap{background:transparent;color:var(--cc);outline:2px dashed var(--cc);outline-offset:-2px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.mcard{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:5px solid var(--cc);background:var(--paper2);color:var(--ink);font:inherit;cursor:pointer}.mcard b{font:700 14px 'Urbanist'}.mcard span{font-size:12px;color:var(--sub)}
+@media(max-width:560px){.mapbox{height:380px}.mi{grid-template-columns:28px 46px 1fr}.mi .map-actions{grid-column:3}}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="pl" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></symbol></svg>
 <div id="intro"><svg class="im"><use href="#pl"/></svg><div class="iw" id="iw"></div><div class="is">London · Rovaniemi · Helsinki</div><button class="pill" id="skip">입장하기</button></div>
 <canvas id="snow"></canvas>
@@ -130,6 +167,35 @@ if((S.v||0)<8){S.v=8;try{const b=S.bk.find(z=>z.id==='b4');if(b)b.date='2026.12.
 if((S.v||0)<9){S.v=9;try{const a=S.bk.find(z=>z.id==='b3');if(a)a.location='51.485944,-0.141556';const h=S.bk.find(z=>z.id==='b5');if(h){h.name='Helsinki — Scandic Grand Central Helsinki';h.location='Scandic Grand Central Helsinki'}}finally{save()}}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)};
 const tabs=[['dash','대시보드'],['plan','일정'],['flight','항공·교통'],['stay','숙소'],['act','관광·예약'],['money','여행 경비'],['check','체크리스트']];let cur='dash',flt='전체',op={};
+let pv='list',sel=null;try{const v=localStorage.getItem('ewt-pv');pv=(v==='cal'||v==='map')?v:'list'}catch(e){}
+const E=v=>String(v==null?'':v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const planToggle=()=>`<div class="pv"><button type="button" class="${pv=='list'?'on':''}" data-act="planview" data-v="list">목록</button><button type="button" class="${pv=='cal'?'on':''}" data-act="planview" data-v="cal">캘린더</button><button type="button" class="${pv=='map'?'on':''}" data-act="planview" data-v="map">지도</button></div>`;
+function tripRange(){let a=Infinity,e=-Infinity;S.days.forEach(d=>{const r=dayRange(d.d);if(r){a=Math.min(a,r.a);e=Math.max(e,r.e)}});return a===Infinity?null:{a,e}}
+const grpIdx=u=>S.days.findIndex(d=>{const r=dayRange(d.d);return r&&u>=r.a&&u<=r.e});
+/* 여러 날 묶음(예: 12.24 – 12.26)은 시간이 적힌 일정을 첫날에만, 시간 없는 일정(여행·숙박 등)은 매일 보여준다 */
+const itemsFor=(g,u)=>{const r=dayRange(g.d),multi=r&&r.a<r.e;return g.it.map((t,j)=>[t,j]).filter(([t])=>!multi||!t.t||u===r.a)};
+function calHtml(){
+ const tr=tripRange();if(!tr)return '<div class="card">표시할 일정이 없어요</div>';
+ const n0=new Date(),todayU=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate());
+ if(sel==null||sel<tr.a||sel>tr.e)sel=(todayU>=tr.a&&todayU<=tr.e)?todayU:tr.a;
+ const start=tr.a-new Date(tr.a).getUTCDay()*DAY,end=tr.e+(6-new Date(tr.e).getUTCDay())*DAY,cs=[];
+ S.days.forEach(d=>{if(d.c&&!cs.includes(d.c))cs.push(d.c)});
+ const cl=c=>String(c||'').replace(/[^A-Za-z]/g,'');
+ let h=`<div class="cal-head"><b>${fmtD(tr.a)} – ${fmtD(tr.e)}</b><div class="cal-leg">${cs.map(c=>`<span class="cc ${cl(c)}"><i></i>${E(c)}</span>`).join('')}</div></div><div class="cal">`+WD.map(w=>`<div class="wd">${w}</div>`).join('');
+ for(let u=start;u<=end;u+=DAY){
+  if(u<tr.a||u>tr.e){h+='<div class="cell out"></div>';continue}
+  const x=new Date(u),gi=grpIdx(u),g=gi>=0?S.days[gi]:null,its=g?itemsFor(g,u):[];
+  const lbl=(u===tr.a||x.getUTCDate()===1)?(x.getUTCMonth()+1)+'/'+x.getUTCDate():x.getUTCDate(),dn=Math.round((u-tr.a)/DAY)+1;
+  h+=`<button type="button" class="cell cc ${g?cl(g.c):''} ${u===sel?'sel':''} ${x.getUTCDay()==0?'sun':''} ${u===todayU?'today':''}" data-act="calsel" data-u="${u}" aria-label="${fmtD(u)} ${g?E(g.c):''}"><span class="dn"><b>${lbl}</b><small>${u===todayU?'오늘 · ':''}D${dn}</small></span>`
+   +its.slice(0,4).map(([t])=>`<span class="ci">${t.t?`<time>${E(t.t.replace(/~$/,''))}</time>`:''}${E(t.x)}</span>`).join('')+(its.length>4?`<span class="more">+${its.length-4}개 더</span>`:'')
+   +`<span class="dots">${its.slice(0,6).map(()=>'<i></i>').join('')}</span></button>`}
+ h+='</div>';
+ const gi=grpIdx(sel),g=gi>=0?S.days[gi]:null,x=new Date(sel),r=g?dayRange(g.d):null,multi=r&&r.a<r.e,dn=Math.round((sel-tr.a)/DAY)+1;
+ h+=`<div class="paper calbox"><div class="row sp"><b style="font:600 18px 'Urbanist'">${fmtD(sel)} (${WD[x.getUTCDay()]}) <span class="k">· ${g?E(g.c):'일정 없음'} · D${dn}</span></b>${multi?`<span class="k">${E(g.d)} 공통 일정</span>`:''}</div>`
+  +(g?`<ul style="padding:0;margin:8px 0">${itemsFor(g,sel).map(([t,j])=>schedLi(t,gi,j,g)).join('')||'<li class="k">등록된 일정이 없어요</li>'}</ul><div class="row"><button class="s" data-act="add-it" data-i="${gi}">+ 일정 추가</button></div>${multi?`<div class="n" style="margin-top:8px">시간이 적힌 일정은 묶음의 첫날(${fmtMD(r.a)})에만 표시돼요. 수정·삭제는 목록 보기에서도 같아요.</div>`:''}`
+   :'<div class="k" style="margin-top:8px">이 날짜에는 아직 일정 묶음이 없어요. 목록 보기의 "+ 날짜 추가"로 만들 수 있어요.</div>')+'</div>';
+ return h}
+
 const heads={plan:['Itinerary','일정','시간 순서로 정리한 날짜별 타임라인'],flight:['Flights &amp; Transport','항공 · 교통','비행기 · 야간열차 · 이동 구간'],stay:['Stays','숙소','London · Rovaniemi · Helsinki'],act:['Activities','관광 · 예약','공연과 액티비티'],money:['Trip Expenses','여행 경비','예약별 전체 금액과 희원·지원의 부담 금액을 한눈에 확인'],check:['Packing','준비물','공동 / 개인 체크리스트']};
 const vhead=k=>{const h=heads[k];return `<div class="vhead"><svg class="sc" viewBox="0 0 300 200" preserveAspectRatio="xMaxYMid slice"><g fill="#fff" opacity=".85"><ellipse cx="220" cy="150" rx="70" ry="20"/><ellipse cx="250" cy="136" rx="36" ry="24"/><ellipse cx="90" cy="60" rx="50" ry="14" opacity=".7"/></g><g class="pl" style="color:#fff"><svg x="150" y="40" width="70" height="70" viewBox="0 0 24 24"><use href="#pl"/></svg></g></svg><h1>${h[1]}</h1><div class="ko">${h[0]}</div><div class="cap">${h[2].replace(/[가-힣]+(?:[\s·\/,\d]+[가-힣]+)*/g,'<span class="kr">$&</span>')}</div></div>`};
 function calc(){
@@ -168,7 +234,91 @@ return `<section class="hg"><div class="hero"><div class="eyebrow">Europe Winter
 <div class="card"><div class="k">예약 진행 현황</div><div class="v">${done()} / ${S.bk.length}</div><div class="bar"><i style="width:${done()/S.bk.length*100}%"></i></div><div class="n" style="margin-top:10px;line-height:1.9">${S.bk.map(b=>`${b.st=='done'?'●':'○'} ${b.name}`).join('<br>')}</div></div></div></div>
 <div><div class="sec">Recent bookings</div><div class="card">${S.bk.filter(b=>b.amount!=null).slice(-5).reverse().map(b=>`<div class="row sp sg"><span>${b.name}</span><b>${W(b.amount)}</b></div>`).join('')}</div></div>
 <div><div class="sec">Checklist</div><div class="grid g2">${card('준비물 체크리스트',cd+' / '+cl.length)}</div></div>`}
-function plan(){return vhead('plan')+`<div class="sec" style="margin-top:28px">Timeline</div><div>${S.days.map((x,i)=>`<details ${op[i]?'open':''} data-i="${i}"><summary>${x.d} <span class="k">· ${x.c}</span></summary><ul>${x.it.map((t,j)=>schedLi(t,i,j,x)).join('')}</ul><div class="row"><button class="s" data-act="add-it" data-i="${i}">+ 일정 추가</button><button class="s" data-act="del-day" data-i="${i}">날짜 삭제</button></div></details>`).join('')}<button class="p" data-act="add-day">+ 날짜 추가</button></div>`}
+/* ===== 지도 보기: Leaflet + OpenStreetMap(CARTO) 타일. 주소 검색은 Nominatim(OSM), 결과는 이 기기에 저장 ===== */
+const LEAF='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
+let mapSel='all',leafP=null;
+const AIR={ICN:[37.4602,126.4407,'인천공항'],PKX:[39.5098,116.4105,'베이징 다싱공항'],LHR:[51.47,-0.4543,'런던 히드로공항'],STN:[51.886,0.2389,'런던 스탠스테드공항'],RVN:[66.5648,25.8304,'로바니에미공항'],HEL:[60.3172,24.9633,'헬싱키 반타공항']};
+const CITYC={Seoul:[37.5665,126.978],London:[51.5074,-0.1278],Rovaniemi:[66.5039,25.7294],Helsinki:[60.1699,24.9384]};
+const CCOL={London:'#2F6FCB',Rovaniemi:'#1F9E78',Helsinki:'#7A5FC9',Seoul:'#E0832F'};
+const airP=k=>({ll:[AIR[k][0],AIR[k][1]],label:AIR[k][2],kind:'air'});
+const PD={railR:{ll:[66.4988,25.7226],label:'로바니에미역',kind:'rail',approx:1},railH:{ll:[60.1719,24.9414],label:'헬싱키 중앙역',kind:'rail'},santa:{ll:[66.5436,25.8473],label:'산타클로스 마을'},ranua:{ll:[65.9225,26.5105],label:'라누아 동물원',approx:1},hp:{ll:[51.6903,-0.4186],label:'워너브라더스 스튜디오 투어'}};
+const BJ=(ll,label)=>({ll,label,approx:1});
+const POI=[[/싼리툰 T\+MALL|T\+MALL/,BJ([39.9335,116.4535],'싼리툰 T+MALL')],[/타이쿠리/,BJ([39.9340,116.4546],'싼리툰 타이쿠리 남구')],[/궈마오 상청|CHARLIETOWN/,BJ([39.9088,116.4600],'궈마오 상청 북구')],[/SKP|BHG|LE FAME/,BJ([39.9084,116.4756],'베이징 SKP')],[/团结湖/,BJ([39.9335,116.4612],'团结湖역')],[/国贸 하차|国贸 환승|国贸역/,BJ([39.9087,116.4617],'国贸역')],[/大望路/,BJ([39.9082,116.4778],'大望路역')],[/草桥/,BJ([39.8392,116.3590],'草桥역')],[/야간열차\s*출발|로바니에미\s*→/,PD.railR],[/헬싱키 도착.*야간열차|야간열차.*헬싱키 도착|헬싱키 중앙역/,PD.railH],[/산타클로스/,PD.santa],[/라누아/,PD.ranua],[/해리포터|Harry Potter/i,PD.hp],[/로바니에미 도착|\bRVN\b/,airP('RVN')],[/헬싱키 공항|헬싱키 출발|\bHEL\b|CZ8172/,airP('HEL')],[/스탠스테드|\bSTN\b/,airP('STN')],[/히드로|\bLHR\b/,airP('LHR')],[/베이징|다싱|\bPKX\b/,airP('PKX')],[/인천|\bICN\b/,airP('ICN')]];
+const cl2=c=>String(c||'').replace(/[^A-Za-z]/g,'');
+const coordsOf=txt=>{if(!txt)return null;const t=String(txt).trim();let m=t.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);if(m)return[+m[1],+m[2]];
+ m=t.match(/(\d+)[°º]\s*(\d+)['′]\s*([\d.]+)["″]?\s*([NS])[\s,]*(\d+)[°º]\s*(\d+)['′]\s*([\d.]+)["″]?\s*([EW])/i);
+ if(m){const f=(d,mi,sc,h)=>(+d+ +mi/60+ +sc/3600)*(/[SW]/i.test(h)?-1:1);return[f(m[1],m[2],m[3],m[4]),f(m[5],m[6],m[7],m[8])]}return null};
+let GEO={};try{GEO=JSON.parse(localStorage.getItem('ewt-geo')||'{}')}catch(e){}
+const geoQ=[],geoFail=new Set();let geoBusy=false;
+function geocode(q){if(!q)return null;if(q in GEO)return GEO[q]||null;if(geoFail.has(q))return null;if(!geoQ.includes(q)){geoQ.push(q);geoPump()}return null}
+function geoPump(){if(geoBusy||!geoQ.length)return;geoBusy=true;const q=geoQ.shift();
+ fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q)).then(r=>r.json()).then(a=>{GEO[q]=a&&a[0]?[+a[0].lat,+a[0].lon]:0;try{localStorage.setItem('ewt-geo',JSON.stringify(GEO))}catch(e){}}).catch(()=>geoFail.add(q)).finally(()=>{geoBusy=false;if(window.__map)mapDraw();mapUi();setTimeout(geoPump,1100)})}
+const stayOf=c=>S.bk.find(b=>b.cat==='stay'&&b.name.includes(c));
+const fromPoi=t=>{for(const[re,p]of POI)if(re.test(t))return p;return null};
+function resolve(it,g){
+ const bk=it.bid&&S.bk.find(z=>z.id===it.bid),city=CITYC[g.c],mk=(ll,label,approx,kind)=>({lat:ll[0],lng:ll[1],label,approx:!!approx,kind:kind||'poi'});
+ if(bk){const ex=bk.location||(bk.f&&bk.f['주소'])||'';const c=coordsOf(ex);if(c)return mk(c,bk.name,0);
+  const p=!ex&&fromPoi(bk.name);if(p)return mk(p.ll,p.label,p.approx,p.kind);
+  const q=ex||cityFor(bk);if(q){const r=geocode(q);if(r)return mk(r,bk.name,!ex)}
+  return city?mk(city,bk.name,1):null}
+ const txt=it.x||'',p=fromPoi(txt);if(p)return mk(p.ll,p.label,p.approx,p.kind);
+ if(/기숙사/.test(txt))return city?mk(city,'친구 기숙사',1):null;
+ if(/숙소|민박|체크인|체크아웃|숙박|Airbnb/.test(txt)){const st=stayOf(g.c);
+  if(st){const ex=st.location||(st.f&&st.f['주소'])||'',c=coordsOf(ex);if(c)return mk(c,st.name,0);if(ex){const r=geocode(ex);if(r)return mk(r,st.name,0)}}
+  return city?mk(city,'숙소',1):null}
+ return null}
+function arc(a,b,n){const R=Math.PI/180,p1=a[0]*R,l1=a[1]*R,p2=b[0]*R,l2=b[1]*R,d=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2));
+ if(!d)return[a,b];const o=[];for(let i=0;i<=n;i++){const f=i/n,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d),x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);o.push([Math.atan2(z,Math.sqrt(x*x+y*y))/R,Math.atan2(y,x)/R])}return o}
+/* 항공·교통 예약의 구간 정보(ICN → PKX …, 로바니에미 → 헬싱키)에서 이동 경로를 만든다 */
+function routeSegs(){const out=[];S.bk.filter(b=>b.cat==='flight').forEach(b=>(b.segs||[]).forEach(sg=>{const t=String(sg).replace(/<[^>]+>/g,' ');
+ const m=t.match(/\b([A-Z]{3})\b[^→]*→[^A-Z]*\b([A-Z]{3})\b/);
+ if(m&&AIR[m[1]]&&AIR[m[2]]){out.push({air:1,a:AIR[m[1]].slice(0,2),b:AIR[m[2]].slice(0,2),la:AIR[m[1]][2],lb:AIR[m[2]][2]});return}
+ const r=t.match(/(로바니에미|헬싱키)[^→]*→[^→]*?(로바니에미|헬싱키)/);const K={로바니에미:PD.railR,헬싱키:PD.railH};
+ if(r&&r[1]!==r[2])out.push({air:0,a:K[r[1]].ll,b:K[r[2]].ll,la:K[r[1]].label,lb:K[r[2]].label})}));return out}
+function dayRows(u){const gi=grpIdx(u),g=gi>=0?S.days[gi]:null;let n=0;
+ const rows=g?itemsFor(g,u).map(([t,j])=>{const p=resolve(t,g);return{t,j,p,n:p?++n:0}}):[];return{g,gi,rows,n}}
+function cityRanges(){const o=[];S.days.forEach(d=>{const r=dayRange(d.d);if(!r)return;const l=o[o.length-1];if(l&&l.c===d.c)l.e=Math.max(l.e,r.e);else o.push({c:d.c,a:r.a,e:r.e})});return o}
+function mapChips(){const tr=tripRange();let h=`<button type="button" class="mc ${mapSel=='all'?'on':''}" data-act="mapsel" data-v="all">전체 경로</button><button type="button" class="mc ${mapSel=='eu'?'on':''}" data-act="mapsel" data-v="eu">유럽만</button>`;
+ if(tr)for(let u=tr.a;u<=tr.e;u+=DAY)h+=`<button type="button" class="mc ${mapSel==String(u)?'on':''}" data-act="mapsel" data-v="${u}">${new Date(u).getUTCMonth()+1}/${new Date(u).getUTCDate()}</button>`;return h}
+function mapListHtml(){
+ if(mapSel==='all'||mapSel==='eu'){const cr=cityRanges().filter(c=>c.c!=='Seoul');
+  return `<div class="row sp"><b style="font:600 18px 'Urbanist'">여행 경로</b><span class="k">도시를 누르면 첫날 지도로 이동해요</span></div><div class="mcards">${cr.map(c=>`<button type="button" class="mcard cc ${cl2(c.c)}" data-act="mapsel" data-v="${c.a}"><b>${E(c.c)}</b><span>${fmtMD(c.a)} – ${fmtMD(c.e)} · ${Math.round((c.e-c.a)/DAY)+1}일</span></button>`).join('')}</div>
+  <div class="mapleg"><span><b style="color:#D9502A">┅</b> 비행</span><span><b style="color:#1E7A52">━</b> 기차</span><span><b>●</b> 확인된 장소 (눌러서 그날 보기)</span></div>
+  <div class="n" style="margin-top:8px">정확한 주소가 입력되지 않은 곳은 도시 중심의 대략 위치로 표시돼요. 관광·예약·숙소의 "위치" 칸에 주소나 좌표를 넣으면 정확한 핀이 찍혀요.</div>`}
+ const u=+mapSel,{g,rows}=dayRows(u),x=new Date(u),pc=rows.filter(r=>r.p).length;
+ return `<div class="row sp"><b style="font:600 18px 'Urbanist'">${fmtD(u)} (${WD[x.getUTCDay()]}) <span class="k">· ${g?E(g.c):'일정 없음'}</span></b><span class="k">핀 ${pc}개</span></div>`+
+  (rows.length?`<ul class="ml">${rows.map(r=>`<li class="mi" ${r.p?`data-act="mapfocus" data-j="${r.j}"`:''}><span class="mn cc ${cl2(g.c)}${r.p&&r.p.approx?' ap':''}">${r.p?r.n:'·'}</span><time>${E(r.t.t||'--:--')}</time><span class="mt">${E(r.t.x)}${r.p&&r.p.approx?' <span class="k">(대략 위치)</span>':''}${r.p?'':' <span class="k">(위치 정보 없음)</span>'}</span>${r.p?mapCircles(r.p.lat+','+r.p.lng,1):''}</li>`).join('')}</ul>`:'<div class="k" style="margin-top:8px">이 날은 등록된 일정이 없어요.</div>')}
+function mapHtml(){if(mapSel!=='all'&&mapSel!=='eu'){const tr=tripRange();if(!tr||+mapSel<tr.a||+mapSel>tr.e)mapSel='all'}
+ return `<div class="mchips" id="mchips">${mapChips()}</div><div class="mapbox" id="mapbox"><div class="mapnote">지도를 불러오는 중…</div></div><div class="paper calbox" id="maplist">${mapListHtml()}</div>`}
+function mapUi(){const a=document.getElementById('mchips'),b=document.getElementById('maplist');if(a)a.innerHTML=mapChips();if(b)b.innerHTML=NM(mapListHtml())}
+function loadLeaflet(){return leafP||(leafP=new Promise((res,rej)=>{if(window.L)return res();const l=document.createElement('link');l.rel='stylesheet';l.href=LEAF+'leaflet.css';document.head.appendChild(l);const sc=document.createElement('script');sc.src=LEAF+'leaflet.js';sc.onload=res;sc.onerror=()=>{leafP=null;rej()};document.head.appendChild(sc)}))}
+function mapInit(){const box=document.getElementById('mapbox');if(!box)return;if(window.__map){try{window.__map.remove()}catch(e){}window.__map=null}
+ loadLeaflet().then(()=>{const el=document.getElementById('mapbox');if(!el||cur!=='plan'||pv!=='map')return;el.innerHTML='';
+  const M=L.map(el,{minZoom:2,scrollWheelZoom:false,worldCopyJump:false}).setView([55,15],3);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',subdomains:'abcd',maxZoom:18}).addTo(M);
+  M.on('focus',()=>M.scrollWheelZoom.enable());M.on('blur',()=>M.scrollWheelZoom.disable());
+  window.__map=M;window.__mg=L.layerGroup().addTo(M);mapDraw()}).catch(()=>{const el=document.getElementById('mapbox');if(el)el.innerHTML='<div class="mapnote">지도를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</div>'})}
+function mapHook(){const on=cur==='plan'&&pv==='map';if(!on&&window.__map){try{window.__map.remove()}catch(e){}window.__map=null}if(on)setTimeout(mapInit,0)}
+function mapDraw(){const M=window.__map,G=window.__mg;if(!M||!G||!window.L)return;G.clearLayers();window.__mk={};
+ if(mapSel==='all'||mapSel==='eu')drawOverview(M,G,mapSel==='eu');else drawDay(M,G,+mapSel)}
+function drawOverview(M,G,eu){const pts=[],isEu=p=>p[1]<45;const add=p=>{if(!eu||isEu(p))pts.push(p)};
+ routeSegs().forEach(sg=>{const line=sg.air?arc(sg.a,sg.b,40):[sg.a,sg.b];
+  L.polyline(line,sg.air?{color:'#D9502A',weight:2.5,dashArray:'6 8',opacity:.9}:{color:'#1E7A52',weight:4,opacity:.9}).addTo(G);
+  [[sg.a,sg.la],[sg.b,sg.lb]].forEach(([p,lb])=>{L.circleMarker(p,{radius:5,color:'#12304D',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(lb).addTo(G);add(p)})});
+ cityRanges().forEach(c=>{const ll=CITYC[c.c];if(!ll||c.c==='Seoul')return;add(ll);
+  L.circleMarker(ll,{radius:8,color:'#fff',weight:2,fillColor:CCOL[c.c]||'#8A9AAE',fillOpacity:1}).addTo(G);
+  L.marker(ll,{interactive:false,icon:L.divIcon({className:'',html:`<div class="mcity cc ${cl2(c.c)}">${E(c.c)} · ${fmtMD(c.a)}–${fmtMD(c.e)}</div>`,iconSize:[1,1]})}).addTo(G)});
+ S.days.forEach(g=>{const r=dayRange(g.d);if(!r)return;g.it.forEach(t=>{const p=resolve(t,g);if(!p||p.kind!=='poi'||p.approx)return;const ll=[p.lat,p.lng];add(ll);
+  L.circleMarker(ll,{radius:6,color:'#fff',weight:2,fillColor:CCOL[g.c]||'#8A9AAE',fillOpacity:.95}).bindPopup(`<b>${fmtMD(r.a)} ${E(t.t||'')}</b><br>${E(t.x)}<br><button type="button" class="s" data-act="mapsel" data-v="${r.a}">이 날 보기</button>`).addTo(G)})});
+ if(pts.length)M.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:eu?7:6})}
+function drawDay(M,G,u){const{g,rows}=dayRows(u),pts=[];let prev=null;const seen={};
+ rows.filter(r=>r.p).forEach(r=>{const ll=[r.p.lat,r.p.lng],key=ll[0].toFixed(4)+','+ll[1].toFixed(4),k=seen[key]=(seen[key]==null?0:seen[key]+1);pts.push(ll);
+  const icon=L.divIcon({className:'',html:`<div class="mpin cc ${cl2(g.c)}${r.p.approx?' ap':''}">${r.n}</div>`,iconSize:[28,28],iconAnchor:[14-k*20,14]});
+  window.__mk[r.j]=L.marker(ll,{icon}).bindTooltip(`${r.t.t?E(r.t.t)+' ':''}${E(r.t.x)}`,{direction:'top',offset:[0,-12]}).addTo(G);
+  if(prev&&(prev[0]!==ll[0]||prev[1]!==ll[1]))L.polyline(arc(prev,ll,32),{color:CCOL[g.c]||'#2F6FCB',weight:3,opacity:.75,dashArray:'2 7'}).addTo(G);prev=ll});
+ if(!pts.length&&g&&CITYC[g.c]){pts.push(CITYC[g.c]);L.circleMarker(CITYC[g.c],{radius:9,color:'#fff',weight:2,fillColor:CCOL[g.c]||'#8A9AAE',fillOpacity:.9}).bindTooltip(E(g.c)+' (이 날은 특정 장소 정보가 없어요)').addTo(G)}
+ if(pts.length===1)M.setView(pts[0],12);else if(pts.length)M.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:13})}
+function plan(){const tg=planToggle();if(pv=='map')return vhead('plan')+tg+mapHtml();if(pv=='cal')return vhead('plan')+tg+`<div id="calwrap">${calHtml()}</div>`;return vhead('plan')+tg+`<div class="sec" style="margin-top:18px">Timeline</div><div>${S.days.map((x,i)=>`<details ${op[i]?'open':''} data-i="${i}"><summary>${x.d} <span class="k">· ${x.c}</span></summary><ul>${x.it.map((t,j)=>schedLi(t,i,j,x)).join('')}</ul><div class="row"><button class="s" data-act="add-it" data-i="${i}">+ 일정 추가</button><button class="s" data-act="del-day" data-i="${i}">날짜 삭제</button></div></details>`).join('')}<button class="p" data-act="add-day">+ 날짜 추가</button></div>`}
 function bkPage(cat){const L=S.bk.filter(b=>b.cat==cat);
 return vhead(cat)+`<div class="sec" style="margin-top:28px">${cat=='flight'?'Tickets':cat=='stay'?'Reservations':'Bookings'}</div><div class="grid g2">${L.map(b=>{
 const count=Math.max(1,Number(b.people||1)),total=b.amount;
@@ -235,11 +385,15 @@ const NM=h=>h.replace(/친구가/g,'지원이').replace(/친구와/g,'지원과'
 function cu(el,to){if(RM){el.textContent=to;return}const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/900),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
 function render(){ensureSched();$('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${k==cur?'on':''}" data-go="${k}">${l}</button>`).join('');
 $('#main').innerHTML=NM(`<div class="view stagger">${{dash,plan,flight:()=>bkPage('flight'),stay:()=>bkPage('stay'),act:()=>bkPage('act'),money,check}[cur]()}</div>`);
-const n=left(),s=n>0?'D-'+n:n==0?'D-DAY':'D+'+(-n);$('#dchip').textContent=s;const dd=$('#dd');if(dd)dd.textContent=s;document.querySelectorAll('[data-cu]').forEach(e=>cu(e,+e.dataset.cu))}
+mapHook();const n=left(),s=n>0?'D-'+n:n==0?'D-DAY':'D+'+(-n);$('#dchip').textContent=s;const dd=$('#dd');if(dd)dd.textContent=s;document.querySelectorAll('[data-cu]').forEach(e=>cu(e,+e.dataset.cu))}
 const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g){cur=g.dataset.go;render();scrollTo(0,0);return}
 const el=ev.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,D=el.dataset,i=+D.i,j=+D.j,id=D.id;
 if(a=='shade'){el.classList.toggle('closed');return}
+if(a=='planview'){pv=(D.v=='cal'||D.v=='map')?D.v:'list';try{localStorage.setItem('ewt-pv',pv)}catch(e){}render();return}
+if(a=='mapsel'){mapSel=D.v;mapUi();if(window.__map)mapDraw();return}
+if(a=='mapfocus'){const m=window.__mk&&window.__mk[D.j];if(m&&window.__map){window.__map.flyTo(m.getLatLng(),Math.max(window.__map.getZoom(),12),{duration:.6});m.openTooltip()}return}
+if(a=='calsel'){sel=+D.u;const w=document.getElementById('calwrap');if(w)w.innerHTML=NM(calHtml());return}
 if(a=='backup'){const blob=new Blob([JSON.stringify({format:'europe-winter-trip-backup',version:2,data:S},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download='europe-winter-trip-backup.json';x.click();URL.revokeObjectURL(u);toast('백업 파일을 저장했어요');return}
 if(a=='restore'){document.querySelector('#restoreFile').click();return}
 if(a=='ck')return;
@@ -265,6 +419,7 @@ if(a=='ck-del')S.ck.forEach(g=>g.it=g.it.filter(x=>x.id!=id));
 if(a=='ck-add'){const t=prompt('항목 이름');if(t)S.ck[i].it.push({id:uid(),t,s:confirm('지원과 공동 준비 항목인가요? (취소 = 개인)')?1:0,done:0})}
 save();render()});
 document.querySelector('#restoreFile').addEventListener('change',ev=>{const file=ev.target.files&&ev.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),data=parsed.data||parsed;if(parsed.format==='ewt-patch'){(parsed.bk||[]).forEach(p=>{const b=S.bk.find(x=>x.id===p.id);if(!b)return;if(p.no)b.no=p.no;if(p.f){b.f=b.f||{};Object.assign(b.f,p.f)}});save();render();toast('예약 정보를 합쳐서 저장했어요');return}
+if(parsed.format==='ewt-add'){let n=0;(parsed.bk||[]).forEach(b=>{if(!S.bk.some(x=>x.id===b.id)){S.bk.push(b);n++}});(parsed.ex||[]).forEach(e=>{if(!S.ex.some(x=>x.id===e.id)){S.ex.push(e);n++}});(parsed.days||[]).forEach(d=>{const g=S.days.find(x=>x.d===d.d);if(g){g.it=d.it;if(d.c)g.c=d.c}else S.days.push(d);n++});(parsed.ck||[]).forEach(c=>{const g=S.ck.find(x=>x.c===c.c);if(g)c.it.forEach(i=>{if(!g.it.some(y=>y.t===i.t))g.it.push(i)});else S.ck.push(c);n++});save();render();toast('추가한 내용만 합쳐서 저장했어요 ('+n+'건)');return}
 if(!data.days||!data.bk||!data.ex)throw new Error('invalid');if(!confirm('현재 브라우저의 여행 데이터를 백업 파일 내용으로 교체할까요?'))return;S=data;save();render();toast('백업 데이터를 불러왔어요')}catch(e){toast('백업 파일을 읽지 못했어요')}};reader.readAsText(file);ev.target.value=''});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.act=='ck'){S.ck.forEach(g=>g.it.forEach(x=>{if(x.id==el.dataset.id)x.done=el.checked?1:0}));save();render()}});
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.i!==undefined)op[d.dataset.i]=d.open},true);
@@ -293,14 +448,16 @@ save();render();
 (function(){
 const el=document.getElementById('sync');
 const st=(t,c)=>{if(el){el.textContent='● '+t;el.className='chip sync '+(c||'')}};
-if(el)el.onclick=()=>{const cur=localStorage.getItem('ewt-code')||'';const v=prompt('현재 상태: '+el.textContent.replace('● ','')+'\n\n공유 코드를 바꾸거나 처음 입력하려면 새 코드를 넣으세요 (영문·숫자·-_ 12자 이상).\n지금 코드: '+(cur?cur.slice(0,3)+'… ('+cur.length+'자)':'없음'),'');if(v&&v.trim()){localStorage.setItem('ewt-code',v.trim());location.reload()}};
+const OK=/^[A-Za-z0-9_-]{12,}$/;
+const why=c=>{const r=[];if(/[^\x00-\x7F]/.test(c))r.push('한글 등 영문·숫자가 아닌 글자가 들어 있어요 (한/영 키를 영문으로)');else if(/[^A-Za-z0-9_-]/.test(c))r.push('쓸 수 없는 기호가 있어요 (-와 _만 가능)');if(c.length<12)r.push('지금 '+c.length+'자 · 12자 이상 필요');return r.join(' / ')||'형식 오류'};
+if(el)el.onclick=()=>{const cur=localStorage.getItem('ewt-code')||'';let msg='';for(;;){const v=prompt('현재 상태: '+el.textContent.replace('● ','')+'\n\n공유 코드를 입력하세요 (영문·숫자·-_ 12자 이상, 한/영 키를 영문으로 해 두세요).\n지금 저장된 코드: '+(cur?cur.slice(0,3)+'… ('+cur.length+'자)':'없음')+msg,'');if(v===null)return;const c=v.replace(/\s+/g,'');if(!c)return;if(OK.test(c)){localStorage.setItem('ewt-code',c);location.reload();return}msg='\n\n⚠ 방금 입력한 코드는 쓸 수 없어요: '+why(c)+'\n다시 입력하세요.'}};
 const C=window.FIREBASE_CONFIG;
 if(!C||!C.projectId||/YOUR_/.test(C.apiKey||'')){st('동기화 꺼짐 · firebase-config.js를 못 찾았어요','bad');return}
 const q=new URLSearchParams(location.search).get('c');
-if(q){localStorage.setItem('ewt-code',q);history.replaceState(null,'',location.pathname)}
+if(q){localStorage.setItem('ewt-code',q.replace(/\s+/g,''));history.replaceState(null,'',location.pathname)}
 let code=localStorage.getItem('ewt-code');
-if(!code){code=(prompt('둘이 정한 공유 코드를 입력하세요 (영문·숫자·-_ 12자 이상)')||'').trim();if(!code){st('동기화 꺼짐 · 공유 코드 없음 (눌러서 입력)','bad');return}localStorage.setItem('ewt-code',code)}
-if(!/^[A-Za-z0-9_-]{12,}$/.test(code)){localStorage.removeItem('ewt-code');st('동기화 꺼짐 · 공유 코드 형식 오류 (눌러서 다시 입력)','bad');toast('공유 코드는 영문·숫자·-_ 12자 이상이어야 해요');return}
+if(!code){code=(prompt('둘이 정한 공유 코드를 입력하세요 (영문·숫자·-_ 12자 이상, 한/영 키를 영문으로 해 두세요)')||'').replace(/\s+/g,'');if(!code){st('동기화 꺼짐 · 공유 코드 없음 (눌러서 입력)','bad');return}localStorage.setItem('ewt-code',code)}
+if(!OK.test(code)){localStorage.removeItem('ewt-code');st('동기화 꺼짐 · 공유 코드 형식 오류: '+why(code)+' (눌러서 다시 입력)','bad');toast('공유 코드는 영문·숫자·-_ 12자 이상이어야 해요');return}
 st('연결 중…','warn');
 const load=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.appendChild(e)});
 const B='https://www.gstatic.com/firebasejs/10.12.2/';
